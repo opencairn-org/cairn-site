@@ -1,4 +1,7 @@
-# CI — sanity-check the static site on every branch and PR. Deployment runs
+# Checks and deploys the static site when a v* tag is pushed.
+# This is a mirror: branches and pull requests are checked on GitHub
+# (.github/workflows/check.yml), so nothing is built twice.
+# Deployment runs
 # ONLY when a v* tag is pushed. There is no build step, so the check verifies
 # the page and every locally referenced asset, and the deployed artifact is
 # the repo content itself (hidden files and repo docs/tooling excluded). The
@@ -13,15 +16,13 @@ name: Check and deploy
 
 on:
   push:
-    branches: ['**']
     tags: ['v*']
-  pull_request:
   workflow_dispatch:
 
-# Cancel superseded branch/PR builds; never cancel a tag deploy
+# Never cancel a deploy halfway
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+  cancel-in-progress: false
 
 # Principle of least privilege
 permissions:
