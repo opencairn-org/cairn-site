@@ -7,6 +7,8 @@
     "customManagers:makefileVersions",
     "customManagers:githubActionsVersions"
   ],
+  "automerge": true,
+  "platformAutomerge": false,
   "pre-commit": {
     "enabled": true
   },
@@ -15,15 +17,6 @@
   "minimumReleaseAge": "3 days",
   "minimumReleaseAgeBehaviour": "timestamp-optional",
   "internalChecksFilter": "strict",
-  "packageRules": [
-    {
-      "description": "Actions and tool pins: low risk behind a green check, automerge.",
-      "matchManagers": ["github-actions", "custom.regex", "pre-commit"],
-      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
-      "automerge": true,
-      "platformAutomerge": true
-    }
-  ],
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
     "labels": ["security"]
